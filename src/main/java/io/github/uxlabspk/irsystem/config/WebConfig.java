@@ -9,6 +9,7 @@ public class WebConfig implements WebMvcConfigurer {
     
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        Objects.requireNonNull(registry, "registry cannot be null");
         registry.addResourceHandler("/pdfs/**")
                 .addResourceLocations("file:pdfs/");
     }
